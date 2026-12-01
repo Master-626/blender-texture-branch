@@ -1,0 +1,40 @@
+name: Blender release acceptance
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blender-acceptance:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      ARCHIVE_SHA: 23432b064977908beb1ab4b7f32f024e7331105c875c187dce002aff84b10c11
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Download official Blender 4.5.16 LTS and verify pinned SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          name=blender-4.5.16-linux-x64
+          curl --fail --show-error --silent --location --retry 3 --output "$name.tar.xz" "https://download.blender.org/release/Blender4.5/$name.tar.xz"
+          echo "$ARCHIVE_SHA  $name.tar.xz" | sha256sum --check
+          tar -xJf "$name.tar.xz"
+          echo "BLENDER=$RUNNER_TEMP/$name/blender" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/$name/blender" --version
+      - name: Reopen Atlas graphs; verify peers, tiles, blockers and reverse links
+        run: |
+          "$BLENDER" --background --factory-startup --disable-autoexec --offline-mode --threads 1 --python-exit-code 29 --python scripts/check_atlas.py
+      - name: Build three release kits twice; independently verify every digest
+        run: |
+          python3 scripts/package.py --out dist/a
+          python3 scripts/package.py --out dist/b
+          (cd dist/a && sha256sum -c SHA256SUMS.txt)
+          (cd dist/b && sha256sum -c SHA256SUMS.txt)
+          diff -u dist/a/SHA256SUMS.txt dist/b/SHA256SUMS.txt
+      - name: Install released extension from disk and exercise actual operators, CLI and restoration
+        run: python3 scripts/accept_cli.py --blender "$BLENDER" --dist dist/a

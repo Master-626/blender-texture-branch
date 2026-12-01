@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "texture_branch"
+version = "0.1.0"
+name = "Texture Branch"
+tagline = "Review texture users and isolate replacements in a scene copy"
+maintainer = "Texture Branch contributors"
+type = "add-on"
+website = "https://github.com/Master-626/blender-texture-branch"
+tags = ["Material"]
+blender_version_min = "4.5.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Read textures and write a new scene and reverse receipt"

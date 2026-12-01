@@ -1,0 +1,10 @@
+# Reading the reverse map
+
+Keep the untouched source .blend, original textures, replacement folder, new .blend and its matching .branch.json together. A branch is a new scene with external image paths, **not** a texture-packing archive. For handoff, copy the same relative directory layout or relink explicitly; do not assume another volume shares your absolute paths. Inspect manifests locally before publishing real work. Reviews can contain absolute workstation paths. A checksum is not a signature.
+
+- **Rejected review:** read every image row and its consumers. For an ambiguity choose the exact supplier candidate in the panel or use an explicit choices JSON in the CLI. A missing required UDIM tile is a blocker, not permission to silently load only 1001.
+- **Stale decision:** if the source scene or chosen textures changed, start another review. Save your intentional scene edits yourself first. The tool does not save an unsaved working session for you.
+- **Existing output:** no overwrite; verify it or choose a fresh sibling name. An already-applied path is not a request for another duplicate chain.
+- **Successful branch:** the JSON lists the original and copied images, groups, materials and affected object slots. Compare the old/new image paths and per-tile hashes. The two .blend SHA-256s bind those names to the actual scenes.
+- **Recover:** open the untouched source, or use `python scripts/receipt.py <branch>.branch.json --restore-as <new-sibling>.blend`. This verifies the two scene files and copies the original bytes to a new name. It does not reconstruct missing original textures, undo a later edit or merge two edited scenes. Keep separate real backups. Never force a hash match by editing a receipt.
+- **Interrupted process:** ordinary worker failures clean their temporary products. A hard stop can leave hidden .texture-branch-* siblings or a sidecar without a .blend. Check hashes and filenames before removing **only** a confirmed incomplete run or retry into a new sibling. On filesystems lacking hard links copying is deliberately refused rather than silently weakening no-clobber guarantees.

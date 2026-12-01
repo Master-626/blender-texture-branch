@@ -1,0 +1,3 @@
+# Project assets
+
+The Atlas Vessel, Museum Twin and Atlas Beacon scene, meshes, UVs, nodes and image textures are original, generated specifically for this project by scripts/make_atlas.py. No third-party scene, font file, downloaded texture pack or private client asset is redistributed. Blender itself is required separately. The software, scripts, documentation, sample assets and project-created media are licensed under GPL-3.0-or-later (see LICENSE); the sample scene and textures may be redistributed under those terms. Blender is a separate project. AI assisted development and documentation; all review screenshots and screen recordings were produced from a running Blender session.
