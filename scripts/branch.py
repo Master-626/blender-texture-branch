@@ -41,7 +41,8 @@ def main(argv):
         if not d["ok"]:
             raise ValueError("Review written; cannot apply: "+"; ".join(d["blockers"]))
     else:
-        d=core.apply(load(a.plan),str(a.out.resolve()))
+        # Preserve the final path component so core.apply can reject symlinks.
+        d=core.apply(load(a.plan),str(a.out.absolute()))
         print("BRANCH WRITTEN", d["output"],d["output_sha256"],"receipt:",a.out.with_suffix(".branch.json").name)
 
 if __name__=="__main__":

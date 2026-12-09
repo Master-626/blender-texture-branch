@@ -1,5 +1,5 @@
 """Encode timestamped native Blender frames into a silent, web-playable H.264 movie."""
-import argparse,csv,shutil,subprocess,tempfile
+import argparse,csv,shutil,subprocess
 from pathlib import Path
 
 def encode(frames,output):

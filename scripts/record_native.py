@@ -5,7 +5,6 @@ framebuffers, not a desktop or other windows. See docs/native-review.md.
 import argparse,csv,json,sys,time,traceback
 from pathlib import Path
 import bpy
-from mathutils import Vector
 
 repo=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(repo))
