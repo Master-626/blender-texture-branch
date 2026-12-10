@@ -97,11 +97,14 @@ def _inventory(root):
     return result
 
 
-def _candidate_details(path, required):
+def _candidate_details(path, required, candidate_files):
     fs = _tiles(path, required)
-    missing = [i for i, p in zip(required, fs) if not p.is_file()]
+    # Every required tile must have passed the inventory's link/root checks.
+    # is_file() alone would follow a sibling symlink omitted by the inventory.
+    present = [p in candidate_files and p.is_file() for p in fs]
+    missing = [i for i, exists in zip(required, present) if not exists]
     return {"path": str(path), "missing_tiles": missing,
-            "complete": all(p.is_file() for p in fs)}
+            "complete": all(present)}
 
 
 def plan(scope_type, scope_name, replacement_root, overrides=None):
@@ -182,6 +185,7 @@ def plan(scope_type, scope_name, replacement_root, overrides=None):
                 if any(getattr(x, "animation_data", None) for x in (mat, *trees, im)):
                     blockers.append("Animated shader/image dependencies need manual review at: " + location)
     entries = _inventory(root) if target_info else {}
+    candidate_files = {path for paths in entries.values() for path in paths}
     users = bpy.data.user_map(subset=set(target_info)) if target_info else {}
     rows = []
     for im, info in sorted(target_info.items(), key=lambda x:x[0].name):
@@ -227,7 +231,7 @@ def plan(scope_type, scope_name, replacement_root, overrides=None):
                 candidates = sorted(paths, key=str)
             else:
                 candidates = sorted(entries.get(orig.name.casefold(), []), key=str)
-            details = [_candidate_details(x, required) for x in candidates]
+            details = [_candidate_details(x, required, candidate_files) for x in candidates]
             row["candidates"] = [str(p) for p in candidates]
             row["candidate_details"] = details
             selected = None

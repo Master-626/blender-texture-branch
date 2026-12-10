@@ -1,6 +1,8 @@
 .gitattributes
 .github/workflows/acceptance.yml
+.github/workflows/ci.yml
 .gitignore
+CHANGES.md
 LICENSE
 LICENSE-ASSETS.md
 README.md
@@ -31,7 +33,9 @@ examples/atlas/source.blend
 examples/atlas/source/BaseColor.png
 examples/atlas/source/Inlay.1001.png
 examples/atlas/source/Inlay.1002.png
+pyproject.toml
 release-files.txt
+requirements-dev.txt
 scripts/accept_cli.py
 scripts/branch.py
 scripts/camera_plate.py
@@ -43,6 +47,10 @@ scripts/package.py
 scripts/receipt.py
 scripts/record_native.py
 scripts/render_atlas.py
+tests/test_branch.py
+tests/test_core.py
+tests/test_package.py
+tests/test_receipt.py
 texture_branch/__init__.py
 texture_branch/blender_manifest.toml
 texture_branch/core.py
